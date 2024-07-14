@@ -2,7 +2,7 @@ name: PontisBridges
 main: net.pontiscraft.Bridges.PontisBridges
 version: ${project.version}
 author: Wqsknijper
-website: discord.pontiscraft.net
+website: discord.pontis.gg
 depend: [PontisCore]
 api-version: 1.20
 commands:
