@@ -36,10 +36,8 @@ public class PlayerConnectionListener implements Listener {
         main.getPontisAPI().getDatabaseManager().getPlayerProfileDocument(event.getPlayer(), doc -> {
             if (doc == null) {
                 profile.createProfile(event.getPlayer().getUniqueId());
-                Bukkit.broadcast(Component.text("Creating profile because document = null..."));
             } else {
                 profile.fromDocument(doc);
-                Bukkit.broadcast(Component.text(doc.toString()));
             }
         });
 
