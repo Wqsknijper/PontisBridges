@@ -1,0 +1,19 @@
+spawns:
+  lobby:
+    world: 'world'
+    x:  -141.5
+    y:  149
+    z:  -132.5
+    pitch: 0
+    yaw: 0
+npcs:
+  - name: 'Herman'
+    title: 'titel'
+    id: 'selector'
+    location:
+      world: 'world'
+      x: -141.5
+      y: 149.5
+      z: -119.5
+      pitch: -180
+      yaw: 0
