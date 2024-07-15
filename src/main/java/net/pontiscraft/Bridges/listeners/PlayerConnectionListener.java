@@ -42,7 +42,6 @@ public class PlayerConnectionListener implements Listener {
         });
 
         sbManager.createBoard(p);
-        sbManager.updateScores(p);
     }
 
 
