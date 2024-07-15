@@ -44,7 +44,7 @@ public class BridgesManager extends GameManager {
             );
         });
 
-        lobbyItems[4] = new LobbyItem(quickRespawnItem, 10);
+        lobbyItems[4] = new LobbyItem(quickRespawnItem, "QR1");
 
         super.setDefaultLobbyItems(lobbyItems);
     }
