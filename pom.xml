@@ -60,7 +60,7 @@
         <dependency>
             <groupId>net.pontiscraft</groupId>
             <artifactId>PontisCore</artifactId>
-            <version>ALPHA-0.1</version>
+            <version>BETA-1.0</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
