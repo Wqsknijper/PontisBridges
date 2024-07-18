@@ -33,16 +33,27 @@ public class PlayerConnectionListener implements Listener {
         MainProfile profile = main.getPontisAPI().getProfileManager().createProfile(event.getPlayer());
         profile.setGameProfile(new BridgesProfile(profile));
 
+        sbManager.createBoard(p);
+
         main.getPontisAPI().getDatabaseManager().getPlayerProfileDocument(event.getPlayer(), doc -> {
+            // Debug log om te zien of de callback wordt aangeroepen
+            System.out.println("getPlayerProfileDocument callback aangeroepen voor speler: " + p.getName());
+
             if (doc == null) {
+                System.out.println("Document niet gevonden voor speler: " + p.getName());
                 profile.createProfile(event.getPlayer().getUniqueId());
             } else {
+                System.out.println("Document gevonden voor speler: " + p.getName());
                 profile.fromDocument(doc);
             }
         });
-
-        sbManager.createBoard(p);
     }
+
+
+
+
+
+
 
 
     @EventHandler
