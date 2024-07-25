@@ -5,8 +5,11 @@ import net.pontiscraft.Bridges.PontisBridges;
 import net.pontiscraft.Bridges.game.SBManager;
 import net.pontiscraft.Bridges.player.BridgesProfile;
 import net.pontiscraft.Core.data.MainProfile;
+import net.pontiscraft.Core.game.scoreboard.FastBoard;
+import net.pontiscraft.Core.utils.ColorManager;
 import org.bson.Document;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -33,7 +36,7 @@ public class PlayerConnectionListener implements Listener {
         MainProfile profile = main.getPontisAPI().getProfileManager().createProfile(event.getPlayer());
         profile.setGameProfile(new BridgesProfile(profile));
 
-        sbManager.createBoard(p);
+        FastBoard playerBoard = sbManager.createBoard(p);
 
         main.getPontisAPI().getDatabaseManager().getPlayerProfileDocument(event.getPlayer(), doc -> {
             if (doc == null) {
@@ -42,8 +45,11 @@ public class PlayerConnectionListener implements Listener {
                 profile.fromDocument(doc);
             }
 
+            p.sendMessage(playerBoard.getTitle().append(Component.newline()).append(Component.text("Welcome to Pontis, " + p.getName() + "!").color(ColorManager.GRAY)));
+        });
 
 
+    }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
