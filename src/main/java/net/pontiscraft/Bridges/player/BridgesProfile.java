@@ -23,7 +23,11 @@ public class BridgesProfile extends GameProfile {
     @Override
     public void fromDocument(Document document) {
         super.fromDocument(document);
+
+        if (this.getParent().getPlayer().getName().equals("MarkDeEngeMan"))
+            this.block = new BridgesBlock(Material.AMETHYST_BLOCK, "Amethyst", "by winning the invite contest before the BETA.");
     }
+
     @Override
     public void createProfile(UUID uuid) {
         super.createProfile(uuid);
