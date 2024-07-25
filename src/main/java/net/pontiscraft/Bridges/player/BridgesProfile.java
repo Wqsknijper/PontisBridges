@@ -12,7 +12,7 @@ import org.bukkit.Material;
 @Getter @Setter
 public class BridgesProfile extends GameProfile {
 
-    private BridgesBlock block = new BridgesBlock(Material.GRAY_WOOL, "Gray Wool", "by joining the server.");
+    private BridgesBlock block = new BridgesBlock(Material.LIGHT_GRAY_WOOL, "Gray Wool", "by joining the server.");
     public BridgesProfile(MainProfile parent) {
         super(parent);
     }
