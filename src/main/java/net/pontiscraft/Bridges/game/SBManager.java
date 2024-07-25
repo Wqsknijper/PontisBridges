@@ -24,7 +24,7 @@ public class SBManager extends CustomScoreboardManager {
         BridgesProfile profile = (BridgesProfile) bridges.getPontisAPI().getProfileManager().getProfile(p).getGameProfile();
 
         FastBoard board = super.getBoards().get(p);
-        board.updateTitle(LegacyComponentSerializer.legacySection().deserialize("§#03FC0B§lP§#03F20A§lo§#03E709§ln§#02DD08§lt§#02D308§li§#02C807§ls §#01B405§lB§#01AA04§lr§#019F03§li§#019503§ld§#008B02§lg§#008001§le§#007600§ls"));
+        board.updateTitle(Component.text("Pontis").color(ColorManager.MAIN_PONTIS).append(Component.space().append(Component.text("BETA").decorate(TextDecoration.BOLD).color(ColorManager.YELLOW))));
         board.updateLines(
                 Component.text(LocalDate.now().toString()).color(ColorManager.GRAY).decorate(TextDecoration.ITALIC),
                 Component.empty(),
@@ -35,7 +35,7 @@ public class SBManager extends CustomScoreboardManager {
                 getScoreComponent("Current killstreak", profile.getCurrentKillstreak()),
                 getScoreComponent("Highest killstreak", profile.getHighestKillstreak()),
                 Component.empty(),
-                LegacyComponentSerializer.legacySection().deserialize("§#084CFBp§#1054F3o§#195CECn§#2164E4t§#2A6CDDi§#3273D5s§#3A7BCD.§#4383C6g§#4B8BBEg")
+                Component.text("pontis.gg").color(ColorManager.SECONDARY_PONTIS)
         );
     }
 
