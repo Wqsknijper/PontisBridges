@@ -24,7 +24,7 @@ public class SBManager extends CustomScoreboardManager {
         BridgesProfile profile = (BridgesProfile) bridges.getPontisAPI().getProfileManager().getProfile(p).getGameProfile();
 
         FastBoard board = super.getBoards().get(p);
-        board.updateTitle(Component.text("Pontis").color(ColorManager.MAIN_PONTIS).append(Component.space().append(Component.text("BETA").decorate(TextDecoration.BOLD).color(ColorManager.YELLOW))));
+        board.updateTitle(Component.text("Pontis").color(ColorManager.MAIN_PONTIS));
         board.updateLines(
                 Component.text(LocalDate.now().toString()).color(ColorManager.GRAY).decorate(TextDecoration.ITALIC),
                 Component.empty(),
